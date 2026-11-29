@@ -19,13 +19,13 @@ retyped, and passes on any other value.
 
 ## ADDED Requirements
 
-### Requirement: Response regex matchers are anchored and free of groups
+### Requirement: Response regex matchers accept their own example
 Every regex matcher the pact writes for a response, in the body or in a header,
-SHALL start with `^`, end with `$` and contain no `(?` group, so that the
-provider verifier, which matches the whole value, applies it the same way as
-the consumer spec.
+SHALL accept the example value the pact holds for it when applied to the whole
+value (`\A(?:regex)\z`), so the provider verifier, which matches the whole
+value, accepts what the consumer spec recorded.
 
-#### Scenario: Every response regex is anchored and has no inline-flag group
+#### Scenario: Every response regex accepts its own example
 - **WHEN** the pact file written by the pact run is read
-- **THEN** every regex matcher in every response body and header rule starts with `^`, ends with `$` and does not contain `(?`
+- **THEN** every regex matcher in every response body and header rule, applied to the whole value as `\A(?:regex)\z`, accepts the example value the pact holds at that path or header
 - Maps to: `spec/pact/providers/greeter_http_spec.rb`
