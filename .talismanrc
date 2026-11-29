@@ -110,7 +110,7 @@ fileignoreconfig:
 - filename: spec/observed_driver_spec.rb
   checksum: dae09a1f6c4c432e0dd46f94140f78c3bc9c028e5c2673524173f7c73079733b
 - filename: spec/pact/providers/greeter_http_spec.rb
-  checksum: f0457e4f260792c1bc46a53882f401c96ccbde436fa8421facb30971a2992e57
+  checksum: 22e39d1b0592695d21ab159eca86d9309ecb3f64b554f6b7f7f755e21609a746
 - filename: spec/ledger_spec.rb
   checksum: 6b1331152a3d40b4c7c34af03bd26f3de93a08bb698aa4abcf0d13a80d9fa94a
 - filename: spec/deployed_spec.rb
