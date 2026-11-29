@@ -16,6 +16,7 @@ module GreeterHttpPact
   PACT_FILE = File.join('pacts', 'greeter-acceptance-greeter-http.json')
   REPLAY_KEY = '0b0e3a52-6f1c-4b8e-9d2a-2f3c1e4d5a6b'
   VERSION_PATTERN = /^\d+\.\d+\.\d+$/
+  TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/
   STATES = ['no greetings for ada', "ada has been greeted with key #{REPLAY_KEY}", 'any state'].freeze
 
   module_function
@@ -54,6 +55,24 @@ module GreeterHttpPact
   def match_types(part, category, path)
     matchers(part, category, path).map { |matcher| matcher['match'] }
   end
+
+  # Every regex matcher of one response with the example value the pact holds
+  # for it, as [regex, example]. Body rules are "$.key" paths, header rules names.
+  def response_regexes(response)
+    content = body(response)
+    %w[body header].flat_map do |category|
+      (response.dig('matchingRules', category) || {}).flat_map do |path, rule|
+        example = category == 'body' ? content[path.delete_prefix('$.')] : header(response['headers'], path)
+        Array(rule['matchers']).select { |m| m['match'] == 'regex' }.map { |m| [m['regex'], example] }
+      end
+    end
+  end
+
+  # The provider verifier matches the whole value; Ruby's ^ and $ match at line
+  # boundaries, so evaluate with whole-string anchors around the written regex.
+  def whole_value?(regex, value)
+    Regexp.new("\\A(?:#{regex})\\z").match?(value)
+  end
 end
 
 RSpec.describe 'greeter-http consumer contract', order: :defined do
@@ -78,7 +97,7 @@ RSpec.describe 'greeter-http consumer contract', order: :defined do
       'guest_name' => match_type_of('ada'),
       'greeting' => match_type_of('Hello, ada!'),
       'count' => match_any_integer(1),
-      'greeted_at' => match_iso8601('2026-01-01T12:00:00Z')
+      'greeted_at' => match_regex(GreeterHttpPact::TIMESTAMP_PATTERN, '2026-01-01T12:00:00Z')
     }
   end
 
@@ -172,6 +191,35 @@ RSpec.describe 'greeter-http consumer contract', order: :defined do
           expect(GreeterHttpPact.matchers(response, 'header', name).map { |m| m['regex'] })
             .to contain_exactly(include('^\d+\.\d+\.\d+$'))
         end
+      end
+    end
+
+    it 'writes every response regex so that it accepts its own example as a whole value',
+       :aggregate_failures,
+       requirement: 'response-regex-matchers-accept-their-own-example',
+       scenario: 'every-response-regex-accepts-its-own-example' do
+      pairs = interactions.flat_map { |i| GreeterHttpPact.response_regexes(i['response']) }
+
+      expect(pairs).not_to be_empty
+      pairs.each do |regex, example|
+        expect(GreeterHttpPact.whole_value?(regex, example.to_s)).to be(true), "#{regex} rejects #{example.inspect}"
+      end
+    end
+
+    it 'writes a greeted_at regex that accepts UTC and offset timestamps and rejects the rest',
+       :aggregate_failures,
+       requirement: 'provider-chosen-values-are-matched-by-type-or-pattern',
+       scenario: 'the-greeted-at-pattern-accepts-utc-and-offset-timestamps' do
+      accepted = %w[2026-01-01T12:00:00Z 2026-01-01T12:00:00.123Z 2026-01-01T12:00:00+01:00]
+      rejected = ['2026-01-01', '12:00:00Z', "2026-01-01T12:00:00Z\n"]
+
+      expect(successes.size).to eq(2)
+      successes.map { |i| i['response'] }.each do |response|
+        regexes = GreeterHttpPact.matchers(response, 'body', '$.greeted_at').map { |m| m['regex'] }
+
+        expect(regexes.size).to eq(1)
+        accepted.each { |value| expect(GreeterHttpPact.whole_value?(regexes.first, value)).to be(true), value }
+        rejected.each { |value| expect(GreeterHttpPact.whole_value?(regexes.first, value)).to be(false), value.inspect }
       end
     end
   end
