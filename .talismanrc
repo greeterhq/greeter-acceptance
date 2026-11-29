@@ -79,6 +79,10 @@ fileignoreconfig:
   checksum: f74747f71ff593cf0c2afa4098aaf1eb3630654a9b8e979a851574add4d23131
 - filename: lib/greeter_acceptance/run_record.rb
   checksum: 1214970e365c8f44cea9495dace57892b27b86deee08426b6c5591dc2b807ca5
+- filename: openspec/changes/fix-pact-timestamp-matcher/specs/pact-consumer/spec.md
+  checksum: 8f627ad9268e7f750dd5273d098da41dd5617c6819cdaa1895a612421b26fb75
+- filename: openspec/changes/fix-pact-timestamp-matcher/design.md
+  checksum: 3d2abb1c2159d8cc7c8d192b39beb94a192c4a2c0afd3a3e8dd428681996d36d
 - filename: openspec/requirement-tags.yml
   checksum: 3fbf94c5eff3f59dc39444d78cb07e8b5670636c7bd110dc5e419eb915466dd5
 - filename: openspec/specs/driver-contract/spec.md
