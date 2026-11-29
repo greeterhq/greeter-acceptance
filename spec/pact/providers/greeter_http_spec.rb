@@ -16,6 +16,7 @@ module GreeterHttpPact
   PACT_FILE = File.join('pacts', 'greeter-acceptance-greeter-http.json')
   REPLAY_KEY = '0b0e3a52-6f1c-4b8e-9d2a-2f3c1e4d5a6b'
   VERSION_PATTERN = /^\d+\.\d+\.\d+$/
+  TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/
   STATES = ['no greetings for ada', "ada has been greeted with key #{REPLAY_KEY}", 'any state'].freeze
 
   module_function
@@ -96,7 +97,7 @@ RSpec.describe 'greeter-http consumer contract', order: :defined do
       'guest_name' => match_type_of('ada'),
       'greeting' => match_type_of('Hello, ada!'),
       'count' => match_any_integer(1),
-      'greeted_at' => match_iso8601('2026-01-01T12:00:00Z')
+      'greeted_at' => match_regex(GreeterHttpPact::TIMESTAMP_PATTERN, '2026-01-01T12:00:00Z')
     }
   end
 
