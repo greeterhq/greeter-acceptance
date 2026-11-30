@@ -23,7 +23,7 @@ override itself.
 ## 3. Verify and docs
 
 - [x] 3.1 Run `GREETER_CHANNEL=cli bundle exec cucumber` and `GREETER_CHANNEL=http bundle exec cucumber` (the http run needs `GREETER_BASE_URL`); verify both pass and `tmp/traceability.json` validates against `docs/traceability-schema.md` with `suite_version` `v0.4.1`.
-- [ ] 3.2 Run `bundle exec rspec`, `bundle exec rubocop` and `openspec validate fix-pact-timestamp-matcher --strict --no-interactive`; verify all pass.
+- [x] 3.2 Run `bundle exec rspec`, `bundle exec rubocop` and `openspec validate fix-pact-timestamp-matcher --strict --no-interactive`; verify all pass.
 - [x] 3.3 Check `README.md` for text that names the greeted_at matcher or the suite version; verify nothing stale remains (update only if it does).
 
 ## Workflow follow-up
