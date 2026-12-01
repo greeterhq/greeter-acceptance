@@ -3,9 +3,9 @@
   "environment": "stage",
   "channels": {
     "http": {
-      "version": "v0.5.22",
-      "sha": "5b818a2fa3f69d9a8bcc9c44f634c2ee2984670c",
-      "run_id": "46327767390-1"
+      "version": "v0.5.23",
+      "sha": "a72479115e0aba05ba6070fadeb164889e32be18",
+      "run_id": "46681846614-1"
     },
     "cli": {
       "version": "v0.1.12",
