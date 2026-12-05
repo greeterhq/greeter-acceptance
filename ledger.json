@@ -22,12 +22,12 @@
       "reasons": [
 
       ],
-      "channel_version": "v0.5.24",
+      "channel_version": "v0.5.25",
       "core_version": "0.1.3",
       "suite_version": "v0.4.1",
       "verification": "verified",
-      "recorded_at": "2026-12-04T12:39:45Z",
-      "run_id": "47336214781"
+      "recorded_at": "2026-12-05T05:25:22Z",
+      "run_id": "47483703290"
     }
   },
   "requirements": {
