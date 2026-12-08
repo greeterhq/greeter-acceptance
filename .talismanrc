@@ -1,8 +1,10 @@
 fileignoreconfig:
 - filename: .github/workflows/ci.yml
-  checksum: 7db68abc0b60fe36871f6af0a1afe413aa59936995022ad53b6e7e3b7110215c
+  checksum: a79c07f8118067b0f1a120a59df3bd2923b28e3208a9a2b16bca1158815b7c04
+- filename: .github/workflows/gate.yml
+  checksum: f5256ce99977f17119dbb2c8fd9567a48395d48268fdd2241218b8e870f4c90b
 - filename: .github/workflows/record.yml
-  checksum: df262a92232d5d26d7e06379c22fd9caeb437ee4efa7b0acc5526066017f07b1
+  checksum: 61641a22a795db1a0a0c9715cb5d9b2e58e58c2d27127045e8a2bb7546cfd3eb
 - filename: .kiro/prompts/opsx-apply.prompt.md
   checksum: dd096f50b0520f9b64cb3dfebaa7a4940a5369da8b505bb22c6166991198ce79
 - filename: .kiro/skills/openspec-apply-change/SKILL.md
@@ -141,4 +143,24 @@ fileignoreconfig:
   checksum: 4a3cfa70fca333b71b7daf671394c1e0c7b1d8a686d004602fe18aa90afeca0c
 - filename: spec/workflows/gate_workflow_spec.rb
   checksum: befa3fc7924a8abd0f890b14c0cf4ebd4fbcb3165ce8008ea834ac67f778a63c
+- filename: openspec/changes/add-dependency-scanning/specs/dependency-scanning/spec.md
+  checksum: 0381659dd2ddf0c60ea28153ca7730bcf6ea0d8e41622f6d96288235340b9a44
+- filename: openspec/changes/add-dependency-scanning/proposal.md
+  checksum: e32eacd955fb9af1e570d8a68ef64405c26bcd12eaa17767bc25047e133da3da
+- filename: openspec/changes/add-dependency-scanning/tasks.md
+  checksum: 937daa31544b47b72a993919d5166cc0a11b3de1e5720572fa19e1d880297e65
+- filename: openspec/changes/add-dependency-scanning/design.md
+  checksum: ea6e2902ed472894658c50cc72c27ac06ad385c4c8e482d4bf96f498258663d8
+- filename: spec/fixtures/action_pins/major_tag.yml
+  checksum: e74a1be34f804ef5e3a59110c3c13d877481168dc5638fb71216380ea92b660a
+- filename: spec/fixtures/action_pins/sha_without_comment.yml
+  checksum: 139a10604d0594dd8d57514bf638b794595eb071a57d0ac7697ac0bb3204be01
+- filename: spec/bin/check_action_pins_spec.rb
+  checksum: 49489c6f3e91e43e5e8e1d456e146aa112290e6d59a3fa12dc5cf5ec907ac0a5
+- filename: spec/fixtures/action_pins/tag_only.yml
+  checksum: 01df91d606bf29c72bdf2469bdea72f691fa46df447d5e72e8fb3bc4fe762d14
+- filename: spec/security/advisory_scan_spec.rb
+  checksum: 32a241c5b0a0ec0d6ad09991db07f695d4a644f54361aebaf808a9dcd9ec6516
+- filename: spec/workflows/security_ci_spec.rb
+  checksum: 59653e21b998ee6e6511a3dec1ab5287784f8060bc099bb6588ed3481f76f2e0
 version: ""

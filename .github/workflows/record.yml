@@ -87,13 +87,13 @@ jobs:
     steps:
       # Full history and tags: the latest suite tag is chosen from the tags, and
       # the ledger branches are read for what is currently deployed.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
           fetch-tags: true
           persist-credentials: false
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
 
@@ -173,7 +173,7 @@ jobs:
 
     steps:
       # The suite, at a released version that contains the record-mode code.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ needs.resolve.outputs.suite_tag }}
           persist-credentials: false
@@ -184,7 +184,7 @@ jobs:
           [ "v${version}" = "$SUITE_TAG" ] || { echo "::error::GreeterAcceptance::VERSION (${version}) does not match the tag $SUITE_TAG"; exit 1; }
 
       - name: Set up the suite's Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler-cache: true
@@ -224,7 +224,7 @@ jobs:
 
       - name: Set up the Ruby the release declares
         if: matrix.channel == 'cli'
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ steps.declared.outputs.ruby }}
 
@@ -237,7 +237,7 @@ jobs:
 
       - name: Go back to the suite's Ruby
         if: matrix.channel == 'cli'
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler-cache: true
@@ -258,7 +258,7 @@ jobs:
         run: bundle exec cucumber --format progress
 
       - name: Keep the trace for the publish stage
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: result-${{ matrix.environment }}-${{ matrix.channel }}
           path: tmp/traceability.json
@@ -295,7 +295,7 @@ jobs:
     steps:
       - name: Mint the ledger-writer token
         id: ledger-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.LEDGER_APP_CLIENT_ID }}
           private-key: ${{ secrets.LEDGER_APP_PRIVATE_KEY }}
@@ -303,13 +303,13 @@ jobs:
           repositories: greeter-acceptance
           permission-contents: write
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ needs.resolve.outputs.suite_tag }}
           persist-credentials: false
 
       # Standard-library Ruby only: no bundler, no gems.
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
 
@@ -317,7 +317,7 @@ jobs:
       - name: Download the trace
         id: download
         continue-on-error: true
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: result-${{ matrix.environment }}-${{ matrix.channel }}
           path: tmp/result
@@ -380,7 +380,7 @@ jobs:
       # stays in the publish job.
       - name: Mint the greeterhq-dispatch token
         id: dispatch-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.DISPATCH_APP_CLIENT_ID }}
           private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}

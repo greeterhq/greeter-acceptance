@@ -274,7 +274,7 @@ RSpec.describe '.github/workflows/ci.yml' do
     it 'dispatches docs-refresh for greeter-acceptance with a token minted in the job',
        requirement: 'ci-publishes-the-merged-trace-on-main-and-weekly',
        scenario: 'notify-docs-dispatches-docs-refresh' do
-      token = step_named('notify-docs', %r{actions/create-github-app-token@v3})
+      token = step_named('notify-docs', %r{actions/create-github-app-token@})
       dispatch = step_named('notify-docs', /docs-refresh/)
 
       expect(job('notify-docs')).to include('needs' => 'trace', 'permissions' => {})
