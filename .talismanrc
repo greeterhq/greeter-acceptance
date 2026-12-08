@@ -141,4 +141,12 @@ fileignoreconfig:
   checksum: 4a3cfa70fca333b71b7daf671394c1e0c7b1d8a686d004602fe18aa90afeca0c
 - filename: spec/workflows/gate_workflow_spec.rb
   checksum: befa3fc7924a8abd0f890b14c0cf4ebd4fbcb3165ce8008ea834ac67f778a63c
+- filename: openspec/changes/add-dependency-scanning/specs/dependency-scanning/spec.md
+  checksum: 0381659dd2ddf0c60ea28153ca7730bcf6ea0d8e41622f6d96288235340b9a44
+- filename: openspec/changes/add-dependency-scanning/proposal.md
+  checksum: e32eacd955fb9af1e570d8a68ef64405c26bcd12eaa17767bc25047e133da3da
+- filename: openspec/changes/add-dependency-scanning/tasks.md
+  checksum: ff817b6ebe622ab38314edfe299e44111f1f720230589a441c6017fffb9d8a8c
+- filename: openspec/changes/add-dependency-scanning/design.md
+  checksum: ea6e2902ed472894658c50cc72c27ac06ad385c4c8e482d4bf96f498258663d8
 version: ""
