@@ -49,6 +49,7 @@ RSpec/ExampleLength:
   Exclude:
     - 'spec/ci_workflow_spec.rb'
     - 'spec/record_workflow_spec.rb'
+    - 'spec/workflows/security_ci_spec.rb'
     - 'spec/trace_check_spec.rb'
     - 'spec/bin/repo_trace_merge_spec.rb'
     - 'spec/repo_trace_formatter_spec.rb'

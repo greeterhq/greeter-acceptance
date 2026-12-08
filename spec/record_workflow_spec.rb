@@ -45,7 +45,7 @@ RSpec.describe '.github/workflows/record.yml' do
 
     it 'mints its own greeterhq-dispatch token and never touches the ledger-writer token',
        requirement: 'record-mode-notifies-docs-after-publishing', scenario: 'notify-docs-uses-its-own-token' do
-      token = steps('notify-docs').find { |step| step['uses'].to_s.start_with?('actions/create-github-app-token@v3') }
+      token = steps('notify-docs').find { |step| step['uses'].to_s.start_with?('actions/create-github-app-token@') }
       dispatch = steps('notify-docs').find { |step| step['run'].to_s.include?('docs-refresh') }
 
       expect(token['with']).to include(
