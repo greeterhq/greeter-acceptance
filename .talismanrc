@@ -163,4 +163,6 @@ fileignoreconfig:
   checksum: 32a241c5b0a0ec0d6ad09991db07f695d4a644f54361aebaf808a9dcd9ec6516
 - filename: spec/workflows/security_ci_spec.rb
   checksum: 59653e21b998ee6e6511a3dec1ab5287784f8060bc099bb6588ed3481f76f2e0
+- filename: openspec/specs/dependency-scanning/spec.md
+  checksum: 84bca4aacb7abfa78e360eb36393979fd3e63ce8ee32a5f882f5dedc802dde98
 version: ""
