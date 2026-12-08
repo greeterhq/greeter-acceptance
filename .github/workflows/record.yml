@@ -87,7 +87,7 @@ jobs:
     steps:
       # Full history and tags: the latest suite tag is chosen from the tags, and
       # the ledger branches are read for what is currently deployed.
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -173,7 +173,7 @@ jobs:
 
     steps:
       # The suite, at a released version that contains the record-mode code.
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.resolve.outputs.suite_tag }}
           persist-credentials: false
@@ -303,7 +303,7 @@ jobs:
           repositories: greeter-acceptance
           permission-contents: write
 
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.resolve.outputs.suite_tag }}
           persist-credentials: false
