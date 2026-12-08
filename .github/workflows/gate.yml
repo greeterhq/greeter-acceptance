@@ -106,14 +106,14 @@ jobs:
           fi
 
       # The suite, at exactly the version the caller pinned.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           repository: greeterhq/greeter-acceptance
           ref: ${{ inputs.acceptance_ref }}
           persist-credentials: false
 
       - name: Set up the suite's Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
@@ -121,7 +121,7 @@ jobs:
       # ── artifact channel ────────────────────────────────────────────────────
       - name: Download the candidate artifact
         if: inputs.channel == 'cli'
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ inputs.artifact_name }}
           path: tmp/artifact
@@ -141,7 +141,7 @@ jobs:
       # own bundle, not under the suite's.
       - name: Set up the Ruby the candidate declares
         if: inputs.channel == 'cli'
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ steps.cli.outputs.ruby }}
 
@@ -154,7 +154,7 @@ jobs:
 
       - name: Go back to the suite's Ruby
         if: inputs.channel == 'cli'
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
@@ -198,7 +198,7 @@ jobs:
 
       - name: Keep the trace
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: gate-trace-${{ inputs.channel }}
           path: tmp/traceability.json
