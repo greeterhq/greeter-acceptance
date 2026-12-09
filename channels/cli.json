@@ -4,13 +4,13 @@
     "channel": "cli",
     "environment": "prod",
     "suite_version": "v1.0.0",
-    "channel_version": "v0.1.12",
-    "channel_sha": "7970a538d0fc78d7d7bb33980ec9e1644b5bf0a7",
+    "channel_version": "v0.1.13",
+    "channel_sha": "ab6ae45aa3a9cc3181ceab5aee9802150c438d4b",
     "core_version": "0.1.3",
     "verification": "verified",
-    "recorded_at": "2026-12-09T14:22:22Z",
-    "run_id": "48322849082",
-    "released_at": "2026-11-13T12:38:36Z",
+    "recorded_at": "2026-12-09T19:17:05Z",
+    "run_id": "48383841177",
+    "released_at": "2026-12-09T19:15:55Z",
     "forced": null
   },
   "results": [

@@ -4,7 +4,7 @@ Suite v1.0.0
 
 | channel | state | channel version | core version | suite version | verification | recorded |
 | --- | --- | --- | --- | --- | --- | --- |
-| cli | current | v0.1.12 | 0.1.3 | v1.0.0 | verified | 2026-12-09, run #48322849082 |
+| cli | current | v0.1.13 | 0.1.3 | v1.0.0 | verified | 2026-12-09, run #48383841177 |
 | http | current | v0.5.29 | 0.1.3 | v1.0.0 | verified | 2026-12-09, run #48378202200 |
 
 | requirement | cli | http |
