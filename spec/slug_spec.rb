@@ -151,7 +151,12 @@ RSpec.describe 'RepoTrace::Slug' do
       ['A candidate whose lockfile is out of date', 'a-candidate-whose-lockfile-is-out-of-date'],
       ['No credential is reachable after candidate code has run in the gate',
        'no-credential-is-reachable-after-candidate-code-has-run-in-the-gate'],
-      ["Steps after the candidate's install", 'steps-after-the-candidate-s-install']
+      ["Steps after the candidate's install", 'steps-after-the-candidate-s-install'],
+      ['The candidate launcher runs the candidate in its own bundle',
+       'the-candidate-launcher-runs-the-candidate-in-its-own-bundle'],
+      ["Launched from inside the suite's bundle exec", 'launched-from-inside-the-suite-s-bundle-exec'],
+      ["A lockfile named by the caller's environment is left unchanged",
+       'a-lockfile-named-by-the-caller-s-environment-is-left-unchanged']
     ],
     'environment-targets' => [
       ['Targets are read from committed configuration', 'targets-are-read-from-committed-configuration'],
