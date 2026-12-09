@@ -3,7 +3,7 @@
 
 source 'https://rubygems.org'
 
-gem 'cucumber', '~> 9.2'
+gem 'cucumber', '~> 12.0'
 gem 'rspec', '~> 3.13'
 
 group :development do
