@@ -31,17 +31,17 @@
 
 ## 2. Implementation
 
-- [ ] 2.1 In `bin/cli-release`, make `CliRelease.launcher_script` unset every
+- [x] 2.1 In `bin/cli-release`, make `CliRelease.launcher_script` unset every
   variable in scenario 1: `BUNDLE_GEMFILE`, `BUNDLE_LOCKFILE`, `BUNDLE_PATH`,
   `BUNDLE_BIN`, `BUNDLE_BIN_PATH`, `BUNDLER_SETUP`, `BUNDLER_VERSION`,
   `RUBYOPT` and `RUBYLIB`, keeping the `GEM_HOME` and `GEM_PATH` exports.
 
 ## 3. Verify
 
-- [ ] 3.1 `bundle exec rspec --exclude-pattern 'spec/drivers/**/*_spec.rb'`
+- [x] 3.1 `bundle exec rspec --exclude-pattern 'spec/drivers/**/*_spec.rb'`
   passes.
-- [ ] 3.2 `bundle exec rubocop` passes.
-- [ ] 3.3 Run `spec/drivers/cli_driver_spec.rb` locally with `GREETER_CLI_CMD`
+- [x] 3.2 `bundle exec rubocop` passes.
+- [x] 3.3 Run `spec/drivers/cli_driver_spec.rb` locally with `GREETER_CLI_CMD`
   set to a launcher from `bin/cli-release install`, and confirm
   `git status --short` is empty afterwards.
-- [ ] 3.4 `openspec validate isolate-candidate-launcher --strict` passes.
+- [x] 3.4 `openspec validate isolate-candidate-launcher --strict` passes.
