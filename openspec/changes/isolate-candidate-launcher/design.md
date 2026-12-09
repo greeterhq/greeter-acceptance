@@ -73,17 +73,25 @@ are:
 - `launched-from-inside-the-suite-s-bundle-exec`
 - `a-lockfile-named-by-the-caller-s-environment-is-left-unchanged`
 
-- Candidate: tmp dir, Gemfile with only the source line, locked with the
-  existing `bundler_env` pattern. `exe/greeter` prints a JSON object of the
-  nine variables plus `GEM_HOME` and `GEM_PATH` (missing ones as null).
+- Candidate: tmp dir, Gemfile "source 'https://rubygems.org'\ngem 'json'\n",
+  locked offline with `bundle lock --local` and the existing `bundler_env`
+  pattern. json is a default gem, so no network is needed. If it cannot be
+  locked offline, stop and tell the user. Offline locking leaves json's
+  checksum empty, which frozen install refuses, so the CHECKSUMS section is
+  removed from the candidate's Gemfile.lock after locking; a lockfile without
+  a CHECKSUMS section is accepted. `exe/greeter` prints a JSON object
+  of the nine variables plus `GEM_HOME` and `GEM_PATH` (missing ones as null).
+- `BUNDLER_SETUP` sentinel: RubyGems requires the file `BUNDLER_SETUP` names
+  at startup, so the before block writes a real file at
+  `File.join(dir, 'caller-sentinel-bundler-setup.rb')` containing only
+  "# caller-sentinel\n". The `BUNDLER_SETUP` value stays
+  `caller_sentinel('bundler-setup')`, without the `.rb`.
 - `GEM_HOME` and `GEM_PATH`: set them to `Gem.dir` and
   `Gem.path.join(File::PATH_SEPARATOR)` around `CliRelease.install`, restore
   them in an `ensure` block, and assert the candidate sees those exact values.
   Do not use fake paths; `bundle` must still find itself.
-- Decoy: a sibling tmp dir whose Gemfile is the source line plus
-  `gem 'bundler'`, locked offline with `bundle lock --local` and `bundler_env`.
-  If it cannot be locked offline, stop and tell the user instead of choosing
-  another decoy.
+- Decoy: a sibling tmp dir whose Gemfile is only the source line, locked with
+  `bundle lock` and `bundler_env`. It does not match the candidate's Gemfile.
 - Scenario 1 caller values: `BUNDLE_GEMFILE` = decoy Gemfile,
   `BUNDLE_LOCKFILE` = decoy Gemfile.lock, and `BUNDLE_PATH`, `BUNDLE_BIN`,
   `BUNDLE_BIN_PATH`, `BUNDLER_SETUP` and `RUBYLIB` = paths under the tmp dir
