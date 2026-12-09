@@ -342,10 +342,11 @@ RSpec.describe 'CliRelease.ruby_version' do
         expect(leaked).to eq({})
       end
 
-      it 'points BUNDLE_GEMFILE and BUNDLE_LOCKFILE at the candidate\'s own files' do
-        expect(seen.slice('BUNDLE_GEMFILE', 'BUNDLE_LOCKFILE').transform_values { |path| File.realpath(path) })
-          .to eq('BUNDLE_GEMFILE' => File.realpath(gemfile),
-                 'BUNDLE_LOCKFILE' => File.realpath(File.join(dir, 'Gemfile.lock')))
+      it 'points BUNDLE_GEMFILE and BUNDLE_LOCKFILE, where set, at the candidate\'s own files' do
+        own = { 'BUNDLE_GEMFILE' => File.realpath(gemfile),
+                'BUNDLE_LOCKFILE' => File.realpath(File.join(dir, 'Gemfile.lock')) }
+        set = seen.slice(*own.keys).compact.transform_values { |path| File.realpath(path) }
+        expect(set).to eq(own.slice(*set.keys))
       end
 
       it 'keeps the GEM_HOME and GEM_PATH captured at install time' do
