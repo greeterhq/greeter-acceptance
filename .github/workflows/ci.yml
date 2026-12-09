@@ -35,7 +35,7 @@
 #
 # Ruby: CI tracks the latest 3.3.x patch (RUBY_VERSION below). Newer runner
 # images only build the latest patch of each series, so an exact patch pin would
-# break whenever a new patch ships. The repo's .ruby-version (3.3.13) remains
+# break whenever a new patch ships. The repo's .ruby-version (3.3.14) remains
 # the local development pin.
 
 name: CI

@@ -77,7 +77,7 @@ bin/merge-ledger              builds ledger.json and LEDGER.md from channel resu
 
 ## Requirements
 
-- Ruby 3.3.13
+- Ruby 3.3.14
 - Bundler
 - A channel to drive:
   - **cli** — the `greeter` CLI on `PATH` (or pointed at by `GREETER_CLI_CMD`).
