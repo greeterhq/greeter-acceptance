@@ -111,7 +111,7 @@ module CliRelease
     <<~SH
       #!/bin/sh
       cd '#{dir}' || exit 127
-      unset BUNDLE_GEMFILE BUNDLE_PATH BUNDLE_BIN RUBYOPT GEM_HOME GEM_PATH
+      unset BUNDLE_GEMFILE BUNDLE_LOCKFILE BUNDLE_PATH BUNDLE_BIN BUNDLE_BIN_PATH BUNDLER_SETUP BUNDLER_VERSION RUBYOPT RUBYLIB GEM_HOME GEM_PATH
       #{gem_env.join("\n")}
       export PATH='#{RbConfig::CONFIG['bindir']}':"$PATH"
       exec bundle exec ruby exe/greeter "$@"

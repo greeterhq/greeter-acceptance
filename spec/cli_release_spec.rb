@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'fileutils'
+require 'json'
 require 'open3'
 require 'rbconfig'
 require 'tmpdir'
@@ -251,6 +252,120 @@ RSpec.describe 'CliRelease.ruby_version' do
             requirement: 'a-record-run-installs-an-artifact-channel-s-release-exactly-as-locked',
             scenario: 'a-release-whose-lockfile-is-missing-or-out-of-date' do
       it_behaves_like 'a frozen candidate install'
+    end
+  end
+
+  # isolate-candidate-launcher: the launcher runs the candidate in its own bundle
+  # whatever Bundler and Ruby settings the caller holds. The candidate prints the
+  # variables it sees; a decoy bundle stands in for the suite's own, so a leaked
+  # BUNDLE_GEMFILE or BUNDLE_LOCKFILE is recognisable and its lockfile can be checked.
+  describe 'the candidate launcher' do
+    let(:launcher) { File.join(dir, 'launcher') }
+    let(:decoy) { Dir.mktmpdir('cli-release-decoy') }
+
+    def printed_variables
+      %w[BUNDLE_GEMFILE BUNDLE_LOCKFILE BUNDLE_PATH BUNDLE_BIN BUNDLE_BIN_PATH BUNDLER_SETUP
+         BUNDLER_VERSION RUBYOPT RUBYLIB GEM_HOME GEM_PATH]
+    end
+
+    def bundler_env
+      { 'BUNDLE_GEMFILE' => nil, 'BUNDLE_LOCKFILE' => nil, 'BUNDLE_PATH' => nil, 'BUNDLE_BIN' => nil,
+        'BUNDLE_FROZEN' => nil, 'RUBYOPT' => nil }
+    end
+
+    def install_time_gem_env
+      { 'GEM_HOME' => Gem.dir, 'GEM_PATH' => Gem.path.join(File::PATH_SEPARATOR) }
+    end
+
+    def lock(directory, *args)
+      output, status = Open3.capture2e(bundler_env, 'bundle', 'lock', *args, chdir: directory)
+      raise "bundle lock #{args.join(' ')} failed in #{directory}: #{output}" unless status.success?
+    end
+
+    def install_with_gem_env
+      saved = ENV.values_at('GEM_HOME', 'GEM_PATH')
+      ENV.update(install_time_gem_env)
+      CliRelease.install(dir: dir, launcher: launcher)
+    ensure
+      ENV['GEM_HOME'], ENV['GEM_PATH'] = saved
+    end
+
+    def caller_sentinel(name)
+      File.join(dir, "caller-sentinel-#{name}")
+    end
+
+    before do
+      File.write(gemfile, "source 'https://rubygems.org'\ngem 'json'\n")
+      lock(dir, '--local')
+      # Offline locking leaves json's checksum empty, which frozen install refuses;
+      # a lockfile without a CHECKSUMS section is accepted.
+      candidate_lockfile = File.join(dir, 'Gemfile.lock')
+      File.write(candidate_lockfile, File.read(candidate_lockfile).sub(/^CHECKSUMS\n(?:  .*\n)*\n?/, ''))
+      # RubyGems requires the file BUNDLER_SETUP names at startup, so the sentinel must exist.
+      File.write(File.join(dir, 'caller-sentinel-bundler-setup.rb'), "# caller-sentinel\n")
+      FileUtils.mkdir_p(File.join(dir, 'exe'))
+      File.write(File.join(dir, 'exe', 'greeter'), <<~RUBY)
+        require 'json'
+        puts JSON.generate(#{printed_variables.inspect}.to_h { |name| [name, ENV.fetch(name, nil)] })
+      RUBY
+      File.write(File.join(decoy, 'Gemfile'), "source 'https://rubygems.org'\n")
+      lock(decoy)
+      install_with_gem_env
+    end
+
+    after { FileUtils.remove_entry(decoy) }
+
+    context 'when it is launched from inside the suite\'s bundle exec',
+            requirement: 'the-candidate-launcher-runs-the-candidate-in-its-own-bundle',
+            scenario: 'launched-from-inside-the-suite-s-bundle-exec' do
+      let(:caller_env) do
+        { 'BUNDLE_GEMFILE' => File.join(decoy, 'Gemfile'),
+          'BUNDLE_LOCKFILE' => File.join(decoy, 'Gemfile.lock'),
+          'BUNDLE_PATH' => caller_sentinel('bundle-path'),
+          'BUNDLE_BIN' => caller_sentinel('bundle-bin'),
+          'BUNDLE_BIN_PATH' => caller_sentinel('bundle-bin-path'),
+          'BUNDLER_SETUP' => caller_sentinel('bundler-setup'),
+          'BUNDLER_VERSION' => Bundler::VERSION,
+          'RUBYOPT' => "-I#{dir}/caller-sentinel-rubyopt",
+          'RUBYLIB' => caller_sentinel('rubylib') }
+      end
+      let(:seen) do
+        stdout, stderr, status = Open3.capture3(caller_env, launcher)
+        raise "the launcher exited #{status.exitstatus}: #{stderr}" unless status.success?
+
+        JSON.parse(stdout)
+      end
+
+      it 'shows the candidate none of the caller\'s values' do
+        leaked = seen.select { |_name, value| value&.include?('caller-sentinel') || value&.include?(decoy) }
+
+        expect(leaked).to eq({})
+      end
+
+      it 'points BUNDLE_GEMFILE and BUNDLE_LOCKFILE, where set, at the candidate\'s own files' do
+        own = { 'BUNDLE_GEMFILE' => File.realpath(gemfile),
+                'BUNDLE_LOCKFILE' => File.realpath(File.join(dir, 'Gemfile.lock')) }
+        set = seen.slice(*own.keys).compact.transform_values { |path| File.realpath(path) }
+        expect(set).to eq(own.slice(*set.keys))
+      end
+
+      it 'keeps the GEM_HOME and GEM_PATH captured at install time' do
+        expect(seen.slice('GEM_HOME', 'GEM_PATH')).to eq(install_time_gem_env)
+      end
+    end
+
+    context 'when the caller\'s BUNDLE_LOCKFILE names a lockfile that does not match the candidate',
+            requirement: 'the-candidate-launcher-runs-the-candidate-in-its-own-bundle',
+            scenario: 'a-lockfile-named-by-the-caller-s-environment-is-left-unchanged' do
+      it 'exits 0 and leaves that lockfile byte-for-byte unchanged' do
+        decoy_lockfile = File.join(decoy, 'Gemfile.lock')
+        before_bytes = File.binread(decoy_lockfile)
+
+        _stdout, stderr, status = Open3.capture3({ 'BUNDLE_LOCKFILE' => decoy_lockfile }, launcher)
+
+        expect(status.exitstatus).to eq(0), "the launcher exited #{status.exitstatus}: #{stderr}"
+        expect(File.binread(decoy_lockfile)).to eq(before_bytes)
+      end
     end
   end
 end
