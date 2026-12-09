@@ -99,7 +99,9 @@ are:
   `BUNDLER_VERSION` = `Bundler::VERSION`, because a fake version stops bundle
   before the candidate runs. Assert that no printed value contains
   "caller-sentinel" or the decoy dir, and that `BUNDLE_GEMFILE` and
-  `BUNDLE_LOCKFILE` equal the candidate's own paths.
+  `BUNDLE_LOCKFILE`, where set, equal the candidate's own paths. Bundler on
+  the Linux CI runner leaves one of them unset; an unset variable carries no
+  caller value.
 - Scenario 2: read the decoy lockfile bytes, run the launcher with
   `BUNDLE_LOCKFILE` set to it, and assert exit 0 and identical bytes.
 - Red for the right reason: against today's launcher, scenario 1 fails on a

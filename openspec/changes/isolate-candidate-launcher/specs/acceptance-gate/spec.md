@@ -14,7 +14,7 @@ names.
 
 - **WHEN** the launcher is run with `BUNDLE_GEMFILE`, `BUNDLE_LOCKFILE`, `BUNDLE_PATH`, `BUNDLE_BIN`, `BUNDLE_BIN_PATH`, `BUNDLER_SETUP`, `BUNDLER_VERSION`, `RUBYOPT` and `RUBYLIB` set by the caller
 
-- **THEN** the candidate process sees none of the caller's values for those variables, `BUNDLE_GEMFILE` and `BUNDLE_LOCKFILE` name the candidate's own `Gemfile` and `Gemfile.lock`, and it still sees the `GEM_HOME` and `GEM_PATH` captured when the candidate was installed
+- **THEN** the candidate process sees none of the caller's values for those variables, `BUNDLE_GEMFILE` and `BUNDLE_LOCKFILE`, where set, name the candidate's own `Gemfile` and `Gemfile.lock`, and it still sees the `GEM_HOME` and `GEM_PATH` captured when the candidate was installed
 
 #### Scenario: A lockfile named by the caller's environment is left unchanged
 
