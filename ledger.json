@@ -2,13 +2,13 @@
   "schema": "greeterhq.ledger.v2",
   "environment": "stage",
   "suite": {
-    "version": "v1.0.0"
+    "version": "v1.0.1"
   },
   "channels": {
     "cli": {
-      "state": "current",
+      "state": "stale",
       "reasons": [
-
+        "suite"
       ],
       "channel_version": "v0.1.13",
       "core_version": "0.1.3",
@@ -24,10 +24,10 @@
       ],
       "channel_version": "v0.5.29",
       "core_version": "0.1.3",
-      "suite_version": "v1.0.0",
+      "suite_version": "v1.0.1",
       "verification": "verified",
-      "recorded_at": "2026-12-09T18:40:35Z",
-      "run_id": "48376623011"
+      "recorded_at": "2026-12-15T22:54:38Z",
+      "run_id": "49668134915"
     }
   },
   "requirements": {
