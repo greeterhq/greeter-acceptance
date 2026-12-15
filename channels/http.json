@@ -3,13 +3,13 @@
   "run": {
     "channel": "http",
     "environment": "prod",
-    "suite_version": "v1.0.0",
+    "suite_version": "v1.0.1",
     "channel_version": "v0.5.29",
     "channel_sha": "7d5f4ea078deeae32cc30efb7c11ab1a3579da12",
     "core_version": "0.1.3",
     "verification": "verified",
-    "recorded_at": "2026-12-09T18:48:37Z",
-    "run_id": "48378202200",
+    "recorded_at": "2026-12-15T22:54:45Z",
+    "run_id": "49668134915",
     "released_at": null,
     "forced": null
   },
