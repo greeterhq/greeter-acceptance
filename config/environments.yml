@@ -17,7 +17,7 @@ environments:
     ledger_branch: ledger-stage
     channels:
       http:
-        base_url: https://q2ypn34esg.execute-api.eu-west-2.amazonaws.com
-        host_pattern: '\Aq2ypn34esg\.execute-api\.eu-west-2\.amazonaws\.com\z'
+        base_url: https://lt3r6l2x4k.execute-api.eu-west-2.amazonaws.com
+        host_pattern: '\Alt3r6l2x4k\.execute-api\.eu-west-2\.amazonaws\.com\z'
       cli:
         repo: greeterhq/greeter-cli

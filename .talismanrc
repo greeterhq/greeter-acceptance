@@ -66,7 +66,7 @@ fileignoreconfig:
 - filename: bin/publish
   checksum: f878f4bf62f784fdb45eddbffbbbfe59c08db1037063b62be3f2b62cbae567d3
 - filename: config/environments.yml
-  checksum: 38f33b34ec3788bbff7ad7c84dab47d737a900fc26a8a99e35735c90814ebac5
+  checksum: d912a47207ce83ba0a2d863438208369aad2ba10bfa40efb828ecef434c96177
 - filename: docs/traceability-schema.md
   checksum: ddc4db1f0c5f360adb92e0ef9d970aedfc6b7e970c01bdde8e46f370bb893a1b
 - filename: features/step_definitions/greeting_steps.rb
